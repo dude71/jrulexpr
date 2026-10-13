@@ -54,7 +54,7 @@ public class MinTime extends AbstractFunction implements JrxFunction<Boolean> {
             JRuleTimer timer;
 
             Boolean jrxEval = item.evaluateJrx();
-            LOGGER.trace("MinTime.getValue: " + item.getName() + ", [jrx]: " + item.getJrx() + " -> " + jrxEval);
+            LOGGER.debug("MinTime.getValue: {}, [jrx]: {} -> {}", item.getName(), item.getJrx(), jrxEval);
 
             timer = timers.get(ruleName);
 
@@ -96,7 +96,7 @@ public class MinTime extends AbstractFunction implements JrxFunction<Boolean> {
     public EvaluationValue evaluate(Expression expression, Token functionToken, EvaluationValue... parameterValues)
             throws EvaluationException {
 
-        LOGGER.trace("trigger {}, evaluate with param {}", new Object[] { item.getLastTriggeredBy(), (parameterValues.length > 0 ? parameterValues[0] : "[]") });
+        LOGGER.trace("trigger {}, evaluate with param {}", item.getLastTriggeredBy(), (parameterValues.length > 0 ? parameterValues[0] : "[]"));
 
         Object[] param = parameterValues.length > 0 ? new Number[] { parameterValues[0].getNumberValue() }
                 : new Number[0];
@@ -136,7 +136,7 @@ public class MinTime extends AbstractFunction implements JrxFunction<Boolean> {
         String oldHC = (oldTimer == null ? "<undef>" : "" + oldTimer.hashCode());
         logTimerMsg(Level.DEBUG, "rescheduleTimer", timer, "oldTimer=" +  oldHC + ", newTimer=" + newTimer.hashCode());
         if (!timer.isDone()) {
-            logTimerMsg(Level.INFO, "rescheduleTimer", timer, "cancelled timer (old=" + oldHC + ", new=" + newTimer.hashCode() + ") not done!");     
+            logTimerMsg(Level.DEBUG, "rescheduleTimer", timer, "cancelled timer (old=" + oldHC + ", new=" + newTimer.hashCode() + ") not done!");
             timer.cancel();
         }
     }
@@ -146,9 +146,9 @@ public class MinTime extends AbstractFunction implements JrxFunction<Boolean> {
         int t = timers.size();
         boolean cancelled = JRuleTimerHandler.get().cancelTimer(ruleName); // is synchronized
         JRuleTimer removed = timers.remove(ruleName);
-        logTimerMsg(Level.DEBUG, "cancelTimer", timer, "item state: " + item.getState() + ", timers before: " + t + ", after: " + timers.size() + ", cancelled: " + cancelled + ", removed: " + (removed == null ? "NONE" : ""+removed.hashCode()));
+        logTimerMsg(Level.TRACE, "cancelTimer", timer, "item state: " + item.getState() + ", timers before: " + t + ", after: " + timers.size() + ", cancelled: " + cancelled + ", removed: " + (removed == null ? "NONE" : ""+removed.hashCode()));
         if (removed != null && !removed.isDone()) {
-            logTimerMsg(Level.INFO, "cancelTimer", timer, "cancelled timer not done!");
+            logTimerMsg(Level.TRACE, "cancelTimer", timer, "cancelled timer not done!");
             timer.cancel();
         }
     }
@@ -164,12 +164,12 @@ public class MinTime extends AbstractFunction implements JrxFunction<Boolean> {
                 Boolean jrx = item.evaluateJrx();
                 if (jrx) {
                     // jrxp met and jrx action condition still applies
-                    logTimerMsg(Level.DEBUG, "timerAction", t, "rescheduling AFTER timeout, item state=" + item.getState());
+                    logTimerMsg(Level.TRACE, "timerAction", t, "rescheduling AFTER timeout, item state=" + item.getState());
                     rescheduleTimer(ruleName, t, duration);
                 } else {
                     clear = true;
                     JRuleValue newState = item.evaluateJrxf();
-                    logTimerMsg(Level.DEBUG, "timerAction", t, "oldState=" + item.getState() + "newState=" + newState);
+                    logTimerMsg(Level.TRACE, "timerAction", t, "oldState=" + item.getState() + "newState=" + newState);
                     item.send(newState);
                 }
             } finally {

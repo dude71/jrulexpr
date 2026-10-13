@@ -53,10 +53,10 @@ public class Channel extends AbstractFunction implements JrxFunction<String> {
 
     @Override
     public String getValue(Object... parameters) {
-        LOGGER.debug("item lastTriggeredBy " + item.getLastTriggeredBy());
+        LOGGER.debug("item lastTriggeredBy {}", item.getLastTriggeredBy());
         if (item.getLastTriggeredBy() != null && item.getLastTriggeredBy() instanceof JRuleChannelEvent) {
             JRuleChannelEvent evt = (JRuleChannelEvent)item.getLastTriggeredBy();
-            LOGGER.debug("event {}, value {}", new Object[] { evt, evt.getEvent() });
+            LOGGER.trace("event {}, value {}", evt, evt.getEvent());
             return evt.getEvent();
         }
         return null;

@@ -54,15 +54,15 @@ public class JrxItemRegistry {
         try {
             item = getItem(name);
         } catch (JRuleItemNotFoundException e) {
-            LOGGER.debug("Item {} not found in registry", name);
+            LOGGER.trace("Item {} not found in registry", name);
         }
         return item;
     }
 
     private JRuleItem getJRuleItem(String name) throws JRuleItemNotFoundException {
-        LOGGER.debug("getJRuleItem {}", name);
+        LOGGER.trace("getJRuleItem {}", name);
         JRuleItem itm = JRuleItem.forName(name);
-        LOGGER.debug("JRuleItem {} state={}", new Object[] { itm, itm.getState() });
+        LOGGER.trace("JRuleItem {} state={}", new Object[] { itm, itm.getState() });
         return itm;
     }
 

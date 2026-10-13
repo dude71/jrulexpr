@@ -42,7 +42,7 @@ public class InitialValue extends AbstractFunction implements JrxFunction<Object
         JrxItem item = itemName.equals(this.item.getName()) ? this.item : itemRegistry.getItem(itemName);
         JRuleValue state;
         Optional<String> optVal = item.getTagValue(INITIAL_VAL);
-        LOGGER.trace("initialVal present: " + optVal.isPresent() + ", tags: " + item.getTags());
+        LOGGER.trace("initialVal present: {}, tags: {}", optVal.isPresent(), item.getTags());
         if (optVal.isPresent()) {
             state = JRuleValueHandler.convertObjectToJRuleValue(optVal.get(), item.getType());
         } else {
@@ -58,9 +58,9 @@ public class InitialValue extends AbstractFunction implements JrxFunction<Object
     @Override
     public EvaluationValue evaluate(Expression arg0, Token arg1, EvaluationValue... parameters) throws EvaluationException {
         Object item = parameters.length == 0 ? this.item.getName() : parameters[0].getStringValue();
-        LOGGER.trace("itemName: " + item);
+        LOGGER.trace("itemName: {}", item);
         JRuleValue val = (JRuleValue) getValue(item);
-        LOGGER.trace("value: " + val);
+        LOGGER.trace("value: {}", val);
         EvaluationValue eval = EvaluationValue.of(val, getExpressionConfig());
         return eval;
     }

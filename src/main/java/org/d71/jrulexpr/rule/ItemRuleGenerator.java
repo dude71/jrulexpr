@@ -57,7 +57,7 @@ public class ItemRuleGenerator {
     }
 
     public void makeAll() {
-        LOGGER.info("Flushing rules");
+        LOGGER.trace("Flushing rules");
         for (ClassSourceGenerator csg : classes.values()) {
             UnitSourceGenerator unitSG = UnitSourceGenerator.create(RULE_PKG);
             unitSG.addClass(csg);
@@ -68,7 +68,7 @@ public class ItemRuleGenerator {
 
     private void generateItemRule(JrxItem item) {
         String ruleClassName = item.getRuleClassName();
-        LOGGER.info("Generating JrxRule for: " + item.getName() + " (" + item.getType() + ") in " + ruleClassName);
+        LOGGER.trace("Generating JrxRule for: " + item.getName() + " (" + item.getType() + ") in " + ruleClassName);
         try {
             ClassSourceGenerator classSG = classes.get(ruleClassName);
             boolean firstRule = classSG == null;
@@ -95,7 +95,7 @@ public class ItemRuleGenerator {
 
     private ClassSourceGenerator createClass(JrxItem item) {
         String name = item.getRuleClassName();
-        LOGGER.info("Creating new class: " + name);
+        LOGGER.info("Creating new class: {}", name);
         ClassSourceGenerator classSourceGenerator = ClassSourceGenerator
                 .create(TypeDeclarationSourceGenerator.create(name))
                 .addModifier(Modifier.PUBLIC)
@@ -114,7 +114,7 @@ public class ItemRuleGenerator {
     }
 
     private FunctionSourceGenerator createMethod(JrxItem item) {
-        LOGGER.debug("Creating JRule method for: " + item.getName());
+        LOGGER.debug("Creating JRule method for: {}", item.getName());
         String methodName = item.getRuleMethodName();
         return FunctionSourceGenerator.create(methodName)
                 .addModifier(Modifier.PUBLIC)

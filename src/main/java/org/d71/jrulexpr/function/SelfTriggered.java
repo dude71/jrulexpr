@@ -17,14 +17,13 @@ public class SelfTriggered  extends AbstractItemChangeFunction<Boolean>  {
 
     @Override
     public Boolean getValue(Object... parameters) {
-        LOGGER.debug(("item: " + item.getName()));
         return selfTriggered();
     }
 
     @Override
     public EvaluationValue evaluate(Expression expression, Token token, EvaluationValue... evaluationValues) throws EvaluationException {
         Boolean value = getValue();
-        LOGGER.debug("eval: " + value);
+        LOGGER.debug("item: {}, eval: {}", item.getName(), value);
         return EvaluationValue.booleanValue(value);
     }
 }

@@ -38,7 +38,7 @@ public class TagVal extends AbstractFunction implements JrxFunction<String> {
     public String getValue(Object... parameters) {
         JrxItem itm = parameters.length == 2 ? itemRegistry.getItem((String)parameters[1]) : item;
         String val = parameters.length > 0 ? itm.getTagValue((String) parameters[0]).orElse(null) : null;
-        LOGGER.trace("value: " + val);
+        LOGGER.trace("value: {}", val);
         return val;
     }
 

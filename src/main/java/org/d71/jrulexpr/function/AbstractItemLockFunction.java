@@ -33,7 +33,7 @@ public abstract class AbstractItemLockFunction  extends AbstractFunction impleme
             throws EvaluationException {
         boolean gotLock = getValue(parameterValues.length == 1 ? parameterValues[0].getNumberValue().intValue() : 1);
 
-        LOGGER.debug(ruleName + ": got lock=" + gotLock);
+        LOGGER.debug("{}: got lock={}", ruleName, gotLock);
 
         return EvaluationValue.booleanValue(gotLock);
     }
@@ -42,7 +42,7 @@ public abstract class AbstractItemLockFunction  extends AbstractFunction impleme
         boolean rv = false;
         JRuleTimerHandler timerHandler = JRuleTimerHandler.get();
         synchronized(timerHandler) {
-            LOGGER.debug("lock " + duration);
+            LOGGER.trace("lock {}", duration);
             rv = timerHandler.getTimeLock(ruleName, duration);
             if (rv) {
                 ZonedDateTime endLock = ZonedDateTime.now().plus(duration);
@@ -60,25 +60,25 @@ public abstract class AbstractItemLockFunction  extends AbstractFunction impleme
         synchronized (timerHandler) {
             if (timerHandler.isTimeLocked(ruleName)) {
                 rv = true;
-                LOGGER.debug("timeLocked");
+                LOGGER.trace("timeLocked");
                 String tag = item.getTagValue(LOCK_TS_E).orElse("0");
-                LOGGER.debug("LOCK_TS_E " + tag);
+                LOGGER.trace("LOCK_TS_E {}", tag);
                 long endLock = Long.parseLong(tag);
                 long now = ZonedDateTime.now().toEpochSecond();
-                LOGGER.debug("now " + now);
+                LOGGER.trace("now {}", now);
                 long lockSecLeft = endLock - now;
-                LOGGER.debug("lockSecLeft " + lockSecLeft);
+                LOGGER.trace("lockSecLeft {}", lockSecLeft);
                 if (lockSecLeft > 0 && lockSecLeft < duration.toSeconds()) {
                     calcDuration = duration.plusSeconds(lockSecLeft);
                     timerHandler.cancelTimer(JRuleTimerHandler.LOCK_PREFIX + ruleName);
                 }
             } else {
-                LOGGER.debug("NOT timelocked");
+                LOGGER.trace("NOT timelocked");
             }
         }
 
         if (calcDuration != null) {
-            LOGGER.debug("extending lock " + calcDuration.getSeconds() + "s");
+            LOGGER.trace("extending lock {}s", calcDuration.getSeconds());
             rv = lock(calcDuration);
         }
 

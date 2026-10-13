@@ -51,7 +51,7 @@ public class JrxvExpression extends AbstractJRuleXprExpression<Object> {
             item.putJrxVarValueInCache(name, value);
         } else {
             value = optValue.get();
-            LOGGER.debug("Cached value {} for {}.{} retrieved.", new Object[] { value, item.getName(), name });
+            LOGGER.trace("Cached value {} for {}.{} retrieved.", new Object[] { value, item.getName(), name });
         }
         return value;
     }

@@ -64,12 +64,12 @@ public class JRuleXprRuleGenerator extends JRule {
 
         long now = ZonedDateTime.now().toInstant().toEpochMilli();
         if (lockEpoch == null || now > lockEpoch || plus) {
-            Long from = plus && lockEpoch != null ? lockEpoch : now;
+            long from = plus && lockEpoch != null ? lockEpoch : now;
             System.setProperty(GENERATOR_LOCK, Long.valueOf(from + ms).toString());
-            LOGGER.info("JRuleXprRuleGenerator lock acquired");
+            LOGGER.debug("JRuleXprRuleGenerator lock acquired");
             locked = true;
         } else {
-            LOGGER.info("JRuleXprRuleGenerator generation already in progress by another instance, skipping generation.");
+            LOGGER.debug("JRuleXprRuleGenerator generation already in progress by another instance, skipping generation.");
         }
         return locked;
     }
@@ -93,7 +93,7 @@ public class JRuleXprRuleGenerator extends JRule {
     }
 
     private static void storeJrxLoaded(int state) {
-        LOGGER.info("JRuleXpr setting " + NR_JRX_LOADED + " to " + state);
+        LOGGER.debug("JRuleXpr setting {} to {}", NR_JRX_LOADED, state);
         Item stateItm = getOrCreateJrxLoadedItem();
         JRuleEventHandler.get().postUpdate(stateItm.getName(), new JRuleDecimalValue(BigDecimal.valueOf(state)));
     }
@@ -101,7 +101,7 @@ public class JRuleXprRuleGenerator extends JRule {
     private static Item getOrCreateJrxLoadedItem() {
         Item itm = getJrxLoadedItem();
         if (itm == null) {
-            LOGGER.info("JRuleXpr creating " + NR_JRX_LOADED);
+            LOGGER.trace("JRuleXpr creating {}", NR_JRX_LOADED);
             itm = JRuleItemHandler.get().addNumberItem(NR_JRX_LOADED, null, "JRuleXpr loaded");
         }
         return itm;
@@ -118,7 +118,7 @@ public class JRuleXprRuleGenerator extends JRule {
     }
 
     private static void doStartupWaitTimer(int startupWaitMs, int waitPerRuleMs) {
-        LOGGER.info("JRuleXprRuleGenerator scheduling startup wait timer for " + startupWaitMs + " ms.");
+        LOGGER.info("JRuleXprRuleGenerator scheduling startup wait timer for {} ms.", startupWaitMs);
         TimerTask task = new TimerTask() {
             @Override
             public void run() {
@@ -131,8 +131,7 @@ public class JRuleXprRuleGenerator extends JRule {
 
     private static void generateItemRules(int waitPerRuleMs) {
         int loadedWaitMs = Integer.parseInt(Optional.ofNullable(System.getenv("JRX_LOADED_WAIT")).orElse("2000"));
-        LOGGER.info("JRuleXprRuleGenerator generating item rules with waitPerRuleMs=" + waitPerRuleMs + " and genWaitMs="
-                + loadedWaitMs);
+        LOGGER.info("JRuleXprRuleGenerator generating item rules with waitPerRuleMs={} and genWaitMs={}", waitPerRuleMs, loadedWaitMs);
         int generated = 0;
         String rulePath = Optional.ofNullable(System.getenv("OPENHAB_CONF")).orElseThrow(
                 () -> new IllegalStateException("OPENHAB_CONF environment variable is not set"))
@@ -148,7 +147,7 @@ public class JRuleXprRuleGenerator extends JRule {
                 generator.generate(item);
                 generated++;
             } else {
-                LOGGER.debug("Rule class already exists for " + item.getName() + ", skipping generation.");
+                LOGGER.trace("Rule class already exists for {}, skipping generation.", item.getName());
             }
         }
 
@@ -158,7 +157,7 @@ public class JRuleXprRuleGenerator extends JRule {
         if (generated > 0) {
             generator.makeAll();
             long ms = Duration.between(start, Instant.now()).toMillis();
-            LOGGER.info("JRuleXprRuleGenerator: Generated " + generated + " rules in " + ms + " ms");
+            LOGGER.info("JRuleXprRuleGenerator: Generated {} rules in {} ms.", generated, ms);
         } else {
             LOGGER.info("JRuleXprRuleGenerator: No new rules generated");
         }
@@ -168,7 +167,7 @@ public class JRuleXprRuleGenerator extends JRule {
     private static boolean itemRuleClassExist(JrxItem item) {
         boolean found;
         try {
-            LOGGER.trace("JRuleXprRuleGenerator checking for existing class " + item.getRuleClassName());
+            LOGGER.trace("JRuleXprRuleGenerator checking for existing class {}", item.getRuleClassName());
             Class.forName(ItemRuleGenerator.RULE_PKG + "." + item.getRuleClassName(), false,
                     JRuleXprRuleGenerator.class.getClassLoader());
             found = true;
@@ -186,7 +185,7 @@ public class JRuleXprRuleGenerator extends JRule {
                 storeJrxLoaded(1);
             }
         };
-        LOGGER.info("JRuleXprRuleGenerator scheduling JRX_LOADED update in " + waitMs + " ms.");
+        LOGGER.info("JRuleXprRuleGenerator scheduling JRX_LOADED update in {} ms.", waitMs);
         timer.schedule(task, waitMs);
     }
 }

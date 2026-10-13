@@ -58,7 +58,7 @@ public abstract class AbstractExecFunction extends AbstractFunction {
             try {
                 process.getOutputStream().close();
             } catch (IOException e) {
-                LOGGER.debug("Failed to close process stdin stream", e);
+                LOGGER.error("Failed to close process stdin stream", e);
             }
 
             if (process.waitFor(WAIT_FOR, TimeUnit.SECONDS)) {

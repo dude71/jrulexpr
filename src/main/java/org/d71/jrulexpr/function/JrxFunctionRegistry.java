@@ -62,7 +62,7 @@ public class JrxFunctionRegistry {
     }
 
     public synchronized JrxFunction<?> getFunctionInstance(String token) {
-        LOGGER.debug("Getting function instance for token: " + token);
+        LOGGER.trace("Getting function instance for token: {}", token);
         return getInstance(functions.get(token));
     }
 

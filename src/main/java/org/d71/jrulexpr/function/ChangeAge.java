@@ -34,7 +34,7 @@ public class ChangeAge extends AbstractItemChangeFunction<Long> {
         JrxItem item = itemName.equals(this.item.getName()) ? this.item : itemRegistry.getItem(itemName);
         Long lastCh = item.getLastUpdated();
         Long chAge = lastCh == null ? null : (ZonedDateTime.now().toInstant().toEpochMilli() - lastCh) / 1000;
-        LOGGER.debug("item: {}, lastCh: {}, chAge: {}", item.getName(), lastCh, chAge);
+        LOGGER.trace("item: {}, lastCh: {}, chAge: {}", item.getName(), lastCh, chAge);
         return chAge;
     }
 

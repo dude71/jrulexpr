@@ -65,7 +65,7 @@ public abstract class AbstractJRuleXprExpression<T> implements JRuleXprExpressio
 
     protected T evaluatedValue() {
         Object valueObj = evaluateExpression();
-        LOGGER.debug("{}.{} evaluates to raw value {} ({})", new Object[] { getContainerItem().getName(), getJrxType().getToken(), valueObj, valueObj == null ? "null" : valueObj.getClass().getSimpleName() });
+        LOGGER.trace("{}.{} evaluates to raw value {} ({})", getContainerItem().getName(), getJrxType().getToken(), valueObj, valueObj == null ? "null" : valueObj.getClass().getSimpleName());
         return convertEvaluatedValue(valueObj);
     }
 
@@ -117,7 +117,7 @@ public abstract class AbstractJRuleXprExpression<T> implements JRuleXprExpressio
         Map<String, Object> varValues = new HashMap<>();
         JrxItem item = getContainerItem();
         for (String varName : getReferencedVars()) {
-            LOGGER.debug(varName + " is referenced in " + getJrxType().getToken() + ": '" + getDefinition().orElse("<undef>") + "' of item " + item.getName());
+            LOGGER.trace(varName + " is referenced in " + getJrxType().getToken() + ": '" + getDefinition().orElse("<undef>") + "' of item " + item.getName());
             JrxvExpression varExpression = ExpressionFactory.createJrxvExpression(item, varName);
             varValues.put(varName, varExpression.evaluate());
         }
@@ -184,7 +184,7 @@ public abstract class AbstractJRuleXprExpression<T> implements JRuleXprExpressio
                 if (n.getToken().getType() == TokenType.FUNCTION) {
                     String t = n.getToken().getValue();
                     if (getFunctionRegistry().isRegistered(t)) {
-                        LOGGER.debug("Function '{}' is referenced in {}: '{}' of item {}", new Object[] { t, getJrxType().getToken(), getDefinition().orElse("<undef>"), getContainerItem().getName() });
+                        LOGGER.trace("Function '{}' is referenced in {}: '{}' of item {}", new Object[] { t, getJrxType().getToken(), getDefinition().orElse("<undef>"), getContainerItem().getName() });
                         JrxFunction<?> f = getFunctionRegistry().getFunctionInstance(t);
                         f.setItem(getContainerItem());
                         f.setParameters(n.getParameters().stream()

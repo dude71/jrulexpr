@@ -47,14 +47,14 @@ public class Enabled extends AbstractFunction implements JrxFunction<Boolean> {
 
     @Override
     public EvaluationValue evaluate(Expression expression, Token token, EvaluationValue... parameterValues) throws EvaluationException {
-        LOGGER.debug("evaluating " + expression.toString() + "..");
+        LOGGER.trace("evaluating {}..", expression.toString());
         Object[] params = Arrays.stream(parameterValues).map(EvaluationValue::getStringValue).toArray();
         return EvaluationValue.booleanValue(getValue(params));
     }
 
     @Override
     public void setParameters(List<Object> values) {
-        LOGGER.debug("setting " + values.size() + " params");
+        LOGGER.trace("setting {} params", values.size());
         params = values.stream().map(p -> (String)p).collect(Collectors.toSet());
     }
 

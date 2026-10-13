@@ -32,7 +32,7 @@ public class LastChange extends AbstractItemChangeFunction<Long> {
         String itemName = (String) parameters[0];
         JrxItem item = itemName.equals(this.item.getName()) ? this.item : itemRegistry.getItem(itemName);
         Long lastCh = item.getLastUpdated();
-        LOGGER.debug("item: " + item.getName() + " lastCh: " + lastCh);
+        LOGGER.debug("item: {} lastCh: {}", item.getName(), lastCh);
         return lastCh;
     }
 

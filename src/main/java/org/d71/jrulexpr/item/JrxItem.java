@@ -228,25 +228,25 @@ public class JrxItem {
 
     public Boolean evaluateJrxp() {
         Boolean jrxpEval = ExpressionFactory.createJrxpExpression(this).evaluate();
-        LOGGER.debug("{}.jrxp: {} -> {}", new Object[]{getName(), getJrxp().orElse("<undef>"), jrxpEval});
+        LOGGER.debug("{}.jrxp: {} -> {}", getName(), getJrxp().orElse("<undef>"), jrxpEval);
         return jrxpEval;
     }
 
     public Boolean evaluateJrx() {
         Boolean value = ExpressionFactory.createJrxExpression(this).evaluate();
-        LOGGER.debug("{}.jrx: {} -> {}", new Object[]{getName(), getJrx().orElse("<undef>"), value});
+        LOGGER.debug("{}.jrx: {} -> {}", getName(), getJrx().orElse("<undef>"), value);
         return value;
     }
 
     public JRuleValue evaluateJrxf() {
         JRuleValue value = ExpressionFactory.createJrxfExpression(this).evaluate();
-        LOGGER.debug("{}.jrxf: {} -> {}", new Object[]{getName(), getJrxf().orElse("<undef>"), value});
+        LOGGER.debug("{}.jrxf: {} -> {}", getName(), getJrxf().orElse("<undef>"), value);
         return value;
     }
 
     public JRuleValue evaluateJrxt() {
         JRuleValue value = ExpressionFactory.createJrxtExpression(this).evaluate();
-        LOGGER.debug("{}.jrxt: {} -> {}", new Object[]{getName(), getJrxt().orElse("<undef>"), value});
+        LOGGER.debug("{}.jrxt: {} -> {}", getName(), getJrxt().orElse("<undef>"), value);
         return value;
     }
 
@@ -266,14 +266,14 @@ public class JrxItem {
 
     public void send(JRuleValue value) {
         if (!stateEquals(value) || forceCmd()) {
-            LOGGER.info("{} -> {} ({})", new Object[]{value, item.getName(), item.getType()});
+            LOGGER.info("{} -> {} ({})", value, item.getName(), item.getType());
             if (value == null) {
                 item.postNullUpdate();
             } else {
                 item.sendUncheckedCommand(value);
             }
         } else {
-            LOGGER.debug("skip {} -> {} (curr={})", new Object[]{value, getName(), getState()});
+            LOGGER.trace("skip {} -> {} (curr={})", value, getName(), getState());
         }
     }
 
