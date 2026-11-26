@@ -49,6 +49,7 @@ public class JrxvExpression extends AbstractJRuleXprExpression<Object> {
         if (optValue == null) { // null == not in cache
             value = super.evaluatedValue();
             item.putJrxVarValueInCache(name, value);
+            LOGGER.debug("{}.{}: {} -> {}", item.getName(), name, getDefinition().orElse("<undef>"), value);
         } else {
             value = optValue.get();
             LOGGER.trace("Cached value {} for {}.{} retrieved.", new Object[] { value, item.getName(), name });
