@@ -35,6 +35,7 @@ public class JrxFunctionRegistry {
             registry.register(Sleep.class);
             registry.register(SubStr.class);
             registry.register(TagVal.class);
+            registry.register(Thing.class);
             registry.register(TriggeredBy.class);
         }
         return registry;

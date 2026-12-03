@@ -24,6 +24,10 @@ public interface JrxFunction<V> {
     default void setItemRegistry(JrxItemRegistry registry) {
     }
 
+    /**
+     * Implement when parameter values are needed in getRuleTriggers()
+     * @param values parameter values
+     */
     default void setParameters(List<Object> values) {
     }
 

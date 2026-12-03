@@ -26,6 +26,7 @@ import org.openhab.automation.jrule.rules.JRuleWhenChannelTrigger;
 import org.openhab.automation.jrule.rules.JRuleWhenCronTrigger;
 import org.openhab.automation.jrule.rules.JRuleWhenItemChange;
 import org.openhab.automation.jrule.rules.JRuleWhenItemReceivedUpdate;
+import org.openhab.automation.jrule.rules.JRuleWhenThingTrigger;
 import org.openhab.automation.jrule.rules.event.JRuleEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -140,6 +141,8 @@ public class ItemRuleGenerator {
         annotations.addAll(createFunctionItemAnnotations(triggeringFunctions, noTrigger));
         // function channels
         annotations.addAll(createFunctionChannelAnnotations(triggeringFunctions));
+        // function things
+        annotations.addAll(createFunctionThingAnnotations(triggeringFunctions));
         // crons on item and functions
         annotations.addAll(getCronExpressions(item.getCron(), triggeringFunctions));
 
@@ -227,11 +230,24 @@ public class ItemRuleGenerator {
         return functions.stream()
                 .map(JrxFunction::getRuleTriggers)
                 .flatMap(Set::stream)
-                .filter(t -> t.getChannel() != null)
                 .map(RuleTrigger::getChannel)
+                .filter(Objects::nonNull)
                 .map(c -> AnnotationSourceGenerator
                         .create(JRuleWhenChannelTrigger.class)
                         .addParameter("channel", VariableSourceGenerator.create("\"" + c + "\"")))
+                .collect(Collectors.toSet());
+    }
+
+    private Set<AnnotationSourceGenerator> createFunctionThingAnnotations(Collection<JrxFunction<?>> functions) {
+        return functions.stream()
+                .map(JrxFunction::getRuleTriggers)
+                .flatMap(Set::stream)
+                .distinct()
+                .map(RuleTrigger::getThing)
+                .filter(Objects::nonNull)
+                .map(t -> AnnotationSourceGenerator
+                        .create(JRuleWhenThingTrigger.class)
+                        .addParameter("thing", VariableSourceGenerator.create("\"" + t + "\"")))
                 .collect(Collectors.toSet());
     }
 

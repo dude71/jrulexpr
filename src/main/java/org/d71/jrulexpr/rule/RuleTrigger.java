@@ -24,4 +24,6 @@ public interface RuleTrigger {
     default String getChannel() {
         return null;
     }
+
+    default String getThing() { return null; }
 }
